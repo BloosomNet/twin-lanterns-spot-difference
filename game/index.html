@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div>
+      <h1>Twin Lanterns</h1>
+      <p>Spot the difference · four scenes, ten differences each</p>
+    </div>
+  </div>
+  <div class="remain-box" aria-live="polite">
+    <span id="remainBig">10</span>
+    <span id="remainWord">differences to find</span>
+    <span id="foundCount">0 found</span>
+  </div>
+  <div class="stats">
+    <div><label>Time</label><strong id="timerText">3:00</strong></div>
+    <div><label>Score</label><strong id="score">0</strong></div>
+    <div><label>Streak</label><strong id="streak">—</strong></div>
+    <div><label>Miss</label><strong id="mistakes">0</strong></div>
+  </div>
+</header>
+
+<div class="timer-track"><div id="timerBar"></div></div>
+
+<nav id="sceneTabs" class="scene-tabs" aria-label="Scenes"></nav>
+
+<main class="panels">
+  <figure class="panel-card">
+    <figcaption><span class="panel-tag original">Original</span><span id="sceneBlurb"></span></figcaption>
+    <canvas id="panelLeft" width="620" height="460"></canvas>
+  </figure>
+  <figure class="panel-card">
+    <figcaption><span class="panel-tag twin">Twin</span><span>Same scene… almost. Click a difference on either picture.</span></figcaption>
+    <canvas id="panelRight" width="620" height="460"></canvas>
+  </figure>
+</main>
+
+<section class="controls">
+  <div id="pips" class="pips" aria-label="Found progress"></div>
+  <p id="message" class="message" aria-live="polite"></p>
+  <div class="buttons">
+    <button id="hintBtn" type="button">Hint (3)</button>
+    <button id="restartBtn" type="button">↺ Restart scene</button>
+    <button id="muteBtn" type="button">♪ Sound on</button>
+  </div>
+</section>
+
+<div id="foundChips" class="chips"></div>
+
+<div id="banner" class="banner" hidden>
+  <h2 id="bannerTitle"></h2>
+  <p id="bannerText"></p>
+  <button id="nextBtn" type="button">Next scene →</button>
+</div>
+
+<footer class="howto">
+  <strong>How to play:</strong> click a spot that differs between the two pictures — rings mark your finds on both.
+  Wrong clicks cost 5 seconds. A hint makes a lantern glow near a hiding difference (−50).
+  Keyboard: arrow keys move the crosshair, Tab swaps picture, Enter marks, H hint, R restart, 1–4 scenes, M mute.
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
